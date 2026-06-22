@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>سامانه جامع و پیشرفته ایمنی - آژند همت توس</title>
+    <style>
+        :root {
+            --primary: #ff6208;
+            --primary-hover: #e05300;
+            --secondary: #f39c12;
+            --success: #27ae60;
+            --safety: #2c6e4e;
+            --danger: #c0392b;
+            --dark-blue: #1e3c5c;
+            --bg-gradient: linear-gradient(145deg, #eef2f7 0%, #dfe7f0 100%);
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-main: #1e2a2e;
+            --text-muted: #64748b;
+            --border-radius-lg: 24px;
+            --border-radius-md: 16px;
+            --border-radius-sm: 12px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.06);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        
+        body {
+            background: var(--bg-gradient);
+            padding: 15px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: var(--text-main);
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+        
+        body.white-theme { background: #f8fafc; --card-bg: #ffffff; --text-main: #0f172a; }
+        body.black-theme { 
+            background: #0f172a !important; 
+            --card-bg: #1e293b !important; 
+            --text-main: #f8fafc !important;
+            --text-muted: #94a3b8 !important;
+        }
+        
+        body.large-font { font-size: 1.15rem; }
+        body.xlarge-font { font-size: 1.3rem; }
+        
+        .main-container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header {
+            background: var(--dark-blue);
+            padding: 35px 20px;
+            color: white;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .admin-badge {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background: var(--danger);
+            color: white;
+            padding: 8px 16px;
+            border-radius: var(--border-radius-sm);
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        
+        .settings-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.15);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .settings-icon:hover { background: rgba(255,255,255,0.3); transform: translateY(-50%) rotate(45deg); }
+        
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            padding: 20px;
+            background: rgba(0,0,0,0.02);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        body.black-theme .stats-dashboard { background: rgba(255,255,255,0.02); }
+        
+        .stat-item {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--border-radius-sm);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 3px solid var(--primary);
+            position: relative;
+        }
+        .stat-item.success-stat { border-top-color: var(--success); }
+        .stat-item.danger-stat { border-top-color: var(--danger); }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+        .stat-val { font-size: 2rem; font-weight: bold; color: var(--text-main); }
+        
+        .edit-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .edit-btn:hover { background: var(--primary); transform: scale(1.1); }
+        .admin-mode .edit-btn { display: flex; }
+
+        .logout-section {
+            padding: 15px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius-sm);
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .logout-btn:hover { background: #a00000; }
+
+        .login-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.96);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+        .login-container.show { display: flex; }
+
+        .login-card {
+            background: linear-gradient(135deg, #fff 0%, #fef7e0 100%);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            border: 2px solid var(--secondary);
+        }
+        body.black-theme .login-card { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; }
+
+        .login-card h2 { margin-bottom: 10px; color: var(--dark-blue); }
+        body.black-theme .login-card h2 { color: #38bdf8; }
+
+        .login-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 25px; }
+
+        .login-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid var(--secondary);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            background: white;
+            color: var(--text-main);
+            text-align: center;
+            transition: var(--transition);
+        }
+        .login-input:focus { 
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(255, 98, 8, 0.3);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .login-btn:hover { background: var(--primary-hover); }
+
+        .error-message {
+            color: var(--danger);
+            font-weight: bold;
+            margin-top: 10px;
+            display: none;
+        }
+        .error-message.show { display: block; }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        .modal.show { display: flex; }
+
+        .modal-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-md);
+            padding: 30px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .modal-card h3 { margin-bottom: 15px; color: var(--primary); }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 2px solid var(--secondary);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            background: var(--card-bg);
+            color: var(--text-main);
+            text-align: center;
+        }
+        .modal-input:focus { 
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .save-btn { background: var(--success); color: white; }
+        .save-btn:hover { background: #1e8449; }
+
+        .cancel-btn { background: #cbd5e1; color: var(--text-main); }
+        .cancel-btn:hover { background: #94a3b8; }
+
+        .developer {
+            background: rgba(34, 22, 204, 0.05);
+            padding: 12px;
+            text-align: center;
+            font-size: 0.9rem;
+            border-radius: var(--border-radius-sm);
+            margin: 10px 20px;
+        }
+        .developer a { text-decoration: none; font-weight: bold; color: #2216cc; }
+        body.black-theme .developer { background: rgba(255,255,255,0.05); }
+        body.black-theme .developer a { color: #38bdf8; }
+
+        footer { text-align: center; padding: 15px; font-size: 0.8rem; color: #b84343; font-weight: bold; }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 99;
+        }
+
+        @media (max-width: 600px) {
+            .stat-item { padding: 15px; }
+            .stat-val { font-size: 1.5rem; }
+            .login-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="scroll-top" id="scrollTopBtn">↑</div>
+
+<div class="login-container" id="loginContainer">
+    <div class="login-card">
+        <div style="font-size: 3rem; margin-bottom: 15px;">🔐</div>
+        <h2>پنل مدیریت ایمنی</h2>
+        <p>برای دسترسی به صفحه ویرایش، رمز عبور را وارد کنید</p>
+        <input type="password" id="passwordInput" class="login-input" placeholder="رمز عبور" autocomplete="off">
+        <button class="login-btn" id="loginBtn">ورود</button>
+        <div class="error-message" id="errorMessage">❌ رمز عبور اشتباه است!</div>
+    </div>
+</div>
+
+<div class="main-container" id="mainContent">
+    <div class="header">
+        <h2>سامانه مدیریت هوشمند ایمنی و HSE</h2>
+        <p style="font-size:0.85rem; opacity:0.8; margin-top:5px;">شرکت آژند همت توس - معدن چغارت</p>
+        <div class="admin-badge" id="adminBadge" style="display: none;">👤 مدیر سیستم</div>
+        <button class="settings-icon" id="settingsBtn">⚙️</button>
+    </div>
+
+    <div class="stats-dashboard">
+        <div class="stat-item success-stat">
+            <button class="edit-btn" onclick="editValue('daysWithoutIncident', 'روزهای بدون حادثه')">✏️</button>
+            <div class="stat-label">روزهای بدون حادثه</div>
+            <div class="stat-val" id="daysWithoutIncident">۲۴۸</div>
+        </div>
+        <div class="stat-item">
+            <button class="edit-btn" onclick="editValue('reportedHazards', 'تعداد گزارشات خطر')">✏️</button>
+            <div class="stat-label">گزارشات خطر امروز</div>
+            <div class="stat-val" id="reportedHazards">۰</div>
+        </div>
+        <div class="stat-item danger-stat">
+            <button class="edit-btn" onclick="editValue('accidentRepeatRate', 'ضریب تکرار حادثه')">✏️</button>
+            <div class="stat-label">ضریب تکرار حادثه (SFR)</div>
+            <div class="stat-val" id="accidentRepeatRate">۰.۱۲</div>
+        </div>
+    </div>
+
+    <div class="logout-section" id="logoutSection" style="display: none;">
+        <button class="logout-btn" id="logoutBtn">🔓 خروج از پنل مدیر</button>
+    </div>
+
+    <div class="developer">
+        ✅ توسعه فنی و مهندسی: مهندس فرشید نگهداری | 
+        <a href="tel:09178680173">📞 09178680173</a>
+    </div>
+    <footer>⚠️ سامانه ایمنی هوشمند آژند همت توس | نسخه 2.0</footer>
+</div>
+
+<div class="modal" id="editModal">
+    <div class="modal-card">
+        <h3 id="editLabel">عنوان</h3>
+        <input type="number" id="editInput" class="modal-input" placeholder="مقدار جدید" step="0.01">
+        <div class="modal-buttons">
+            <button class="modal-btn save-btn" onclick="saveEdit()">💾 ذخیره</button>
+            <button class="modal-btn cancel-btn" onclick="closeModal()">❌ لغو</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== تنظیمات اولیه =====
+    const ADMIN_PASSWORD = 'Azhand@2026';
+    let isAdminMode = false;
+    let currentEditField = null;
+    let currentEditLabel = null;
+
+    // ===== بارگذاری داده‌ها از Local Storage =====
+    function loadData() {
+        const data = JSON.parse(localStorage.getItem('hseData')) || {
+            daysWithoutIncident: 248,
+            reportedHazards: 0,
+            accidentRepeatRate: 0.12
+        };
+        
+        document.getElementById('daysWithoutIncident').textContent = data.daysWithoutIncident;
+        document.getElementById('reportedHazards').textContent = data.reportedHazards;
+        document.getElementById('accidentRepeatRate').textContent = data.accidentRepeatRate;
+    }
+
+    // ===== ذخیره داده‌ها در Local Storage =====
+    function saveData(field, value) {
+        const data = JSON.parse(localStorage.getItem('hseData')) || {
+            daysWithoutIncident: 248,
+            reportedHazards: 0,
+            accidentRepeatRate: 0.12
+        };
+        
+        data[field] = value;
+        localStorage.setItem('hseData', JSON.stringify(data));
+        document.getElementById(field).textContent = value;
+    }
+
+    // ===== سیستم ورود =====
+    function checkAdminAccess() {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('admin')) {
+            document.getElementById('loginContainer').classList.add('show');
+        } else {
+            isAdminMode = false;
+        }
+    }
+
+    document.getElementById('loginBtn').onclick = () => {
+        const password = document.getElementById('passwordInput').value;
+        if (password === ADMIN_PASSWORD) {
+            isAdminMode = true;
+            document.getElementById('loginContainer').classList.remove('show');
+            document.body.classList.add('admin-mode');
+            document.getElementById('adminBadge').style.display = 'block';
+            document.getElementById('logoutSection').style.display = 'block';
+            document.getElementById('errorMessage').classList.remove('show');
+            document.getElementById('passwordInput').value = '';
+        } else {
+            document.getElementById('errorMessage').classList.add('show');
+            document.getElementById('passwordInput').value = '';
+        }
+    };
+
+    document.getElementById('passwordInput').onkeypress = (e) => {
+        if (e.key === 'Enter') {
+            document.getElementById('loginBtn').click();
+        }
+    };
+
+    document.getElementById('logoutBtn').onclick = () => {
+        isAdminMode = false;
+        document.body.classList.remove('admin-mode');
+        document.getElementById('adminBadge').style.display = 'none';
+        document.getElementById('logoutSection').style.display = 'none';
+        window.location.href = window.location.pathname;
+    };
+
+    // ===== ویرایش مقادیر =====
+    function editValue(field, label) {
+        if (!isAdminMode) return;
+        currentEditField = field;
+        currentEditLabel = label;
+        const currentValue = document.getElementById(field).textContent;
+        document.getElementById('editLabel').textContent = label;
+        document.getElementById('editInput').value = currentValue;
+        document.getElementById('editModal').classList.add('show');
+        document.getElementById('editInput').focus();
+    }
+
+    function saveEdit() {
+        const newValue = document.getElementById('editInput').value;
+        if (newValue === '') {
+            alert('⚠️ لطفاً مقدار را وارد کنید!');
+            return;
+        }
+        saveData(currentEditField, newValue);
+        closeModal();
+    }
+
+    function closeModal() {
+        document.getElementById('editModal').classList.remove('show');
+        document.getElementById('editInput').value = '';
+    }
+
+    document.getElementById('editInput').onkeypress = (e) => {
+        if (e.key === 'Enter') saveEdit();
+        if (e.key === 'Escape') closeModal();
+    };
+
+    // ===== تنظیمات پوسته =====
+    function applyTheme(theme, fontSize) {
+        document.body.classList.remove('white-theme', 'black-theme');
+        if (theme === 'black') document.body.classList.add('black-theme');
+        else document.body.classList.add('white-theme');
+        
+        document.body.classList.remove('large-font', 'xlarge-font');
+        if (fontSize === 'large') document.body.classList.add('large-font');
+        if (fontSize === 'xlarge') document.body.classList.add('xlarge-font');
+        
+        localStorage.setItem('theme', theme);
+        localStorage.setItem('fontSize', fontSize);
+    }
+
+    document.getElementById('settingsBtn').onclick = () => {
+        const theme = localStorage.getItem('theme') || 'white';
+        const fontSize = localStorage.getItem('fontSize') || 'normal';
+        
+        const newTheme = theme === 'white' ? 'black' : 'white';
+        const newFontSize = fontSize === 'normal' ? 'large' : fontSize === 'large' ? 'xlarge' : 'normal';
+        
+        applyTheme(newTheme, newFontSize);
+    };
+
+    // ===== بازگشت به بالا =====
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.onscroll = () => {
+        scrollTopBtn.style.display = window.scrollY > 250 ? 'flex' : 'none';
+    };
+    scrollTopBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // ===== راه‌اندازی =====
+    checkAdminAccess();
+    loadData();
+    applyTheme(localStorage.getItem('theme') || 'white', localStorage.getItem('fontSize') || 'normal');
+
+    // ===== بستن Modal با کلیک بیرون =====
+    document.getElementById('editModal').onclick = (e) => {
+        if (e.target.id === 'editModal') closeModal();
+    };
+</script>
+
+</body>
+</html>
