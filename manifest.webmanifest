@@ -1,0 +1,15 @@
+{
+  "name": "سامانه هوشمند HSE کارخانه فرآوری سرب و روی",
+  "short_name": "HSE Dashboard",
+  "description": "داشبورد یکپارچه پایش آب، طب کار و حوادث",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#102a2d",
+  "icons": [
+    {"src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
