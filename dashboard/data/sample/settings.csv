@@ -1,0 +1,6 @@
+﻿key,value,description
+workforce_count,187,تعداد کل پرسنل
+monthly_work_hours,33000,ساعت کار کل در ماه
+blood_lead_limit,40,حد مجاز سرب خون (µg/dL)
+near_miss_target,8,هدف ماهانه گزارش نزدیک به حادثه
+plant_name,کارخانه فرآوری سرب و روی (فلوتاسیون),نام واحد
